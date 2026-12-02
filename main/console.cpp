@@ -48,6 +48,5 @@ int Console::monitorServo( void ){
 }
 
 int Console::notifyClients( void ){
-    ws
     return 0;
 }

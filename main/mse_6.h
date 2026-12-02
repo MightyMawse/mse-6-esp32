@@ -26,7 +26,7 @@ public:
   
 private:
   String m_name = "MSE-6";
-  int m_state = BOOT;
+  int m_state = ST_BOOT;
 
   const int m_motor1_in1 = 16;
   const int m_motor1_in2 = 17;
@@ -44,4 +44,4 @@ private:
   UltraSonic *pUltrasonic;
   //Speaker *pSpeaker;
   //Servo *pServo;
-}
+};

@@ -4,6 +4,17 @@
 #include "utils.h"
 #include "motor.h"
 
+//REMOVE LATER
+#include "sound.h" 
+#include "viola.h"
+#include "AudioFileSourcePROGMEM.h"
+#include "AudioGeneratorWAV.h"
+#include "AudioOutputI2SNoDAC.h" 
+
+AudioGeneratorWAV *wav;
+AudioFileSourcePROGMEM *file;
+AudioOutputI2SNoDAC *out;
+
 UltraSonic* pUltra;
 IMU* pIMU;
 Motor* pMotor1;
@@ -29,13 +40,24 @@ void setup() {
 
   //pUltra = new UltraSonic();
   //pIMU = new IMU();
-  pMotor1 = new Motor("Motor1"); 
-  pMotor1->setEnPin(23);
-  pMotor1->setInPin(16, 17);
+  //pMotor1 = new Motor("Motor1"); 
+  //pMotor1->setEnPin(23);
+  //pMotor1->setInPin(16, 17);
 
-  pMotor2 = new Motor("Motor2");
-  pMotor2->setEnPin(22);
-  pMotor2->setInPin(18, 5);
+  //pMotor2 = new Motor("Motor2");
+  //pMotor2->setEnPin(22);
+  //pMotor2->setInPin(18, 5);
+
+  Serial.printf("WAV start\n");
+
+  audioLogger = &Serial;
+  file = new AudioFileSourcePROGMEM(viola, sizeof(viola));
+  out = new AudioOutputI2SNoDAC();
+  out->SetPinout(26, 25, 22); // BCLK, LRC, DOUT
+  //out->SetGain(0.1);
+  //out->SetBuffers(8, 256);
+  wav = new AudioGeneratorWAV();
+  wav->begin(file, out);
 }
 
 void loop() {
@@ -53,8 +75,18 @@ void loop() {
   //delay(500);
 
   // Motor
-  pMotor1->actuate(event);
-  pMotor2->actuate(event);
+  //pMotor1->actuate(event);
+  //pMotor2->actuate(event);
+
+  //Speaker (Move later)
+  if (wav->isRunning()) {
+    if (!wav->loop()) {
+      wav->stop();
+    }
+  } else {
+    Serial.printf("WAV done\n");
+    delay(1000);
+  }
 }
 
 void startupMessage(){
